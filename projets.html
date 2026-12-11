@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projets · Odilon Togou</title>
+<meta name="claude:search" content="Page Projets du portfolio d'un développeur web et mobile à Dakar. Elle détaille SenTransport, plateforme de réservation de transport, et Wozup, application mobile d'événements, avec captures, vidéos de démonstration, fonctionnalités, stack technique et liens GitHub.">
+<meta name="description" content="Projets de N'guessan Odilon Togou : SenTransport (application web de réservation de transport) et Wozup (application mobile d'événements).">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><i>OT</i>Odilon Togou</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html#services">Services</a>
+      <a href="projets.html" aria-current="page">Projets</a>
+      <a href="index.html#automatisation">Automatisation & IA</a>
+      <a href="index.html#a-propos">À propos</a>
+      <a class="nav-cta btn btn-lime" href="index.html#contact" style="min-height:40px;padding:0 16px;font-size:15px">Discutons</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band page-hero">
+  <div class="wrap">
+    <h1>Projets</h1>
+    <p class="lead">Des projets conçus de bout en bout : du besoin utilisateur à l'interface, jusqu'à l'architecture technique.</p>
+    <div class="jump"><a class="btn btn-lime" href="#sentransport">SenTransport · Web</a><a class="btn btn-ghost" href="#wozup">Wozup · Mobile</a></div>
+  </div>
+</section>
+
+<section class="band projects" style="padding-top:clamp(16px,3vw,40px)">
+  <div class="wrap">
+    <article class="proj" id="sentransport">
+      <div class="media">
+        <div class="shot"><img src="assets/sentransport.jpg" alt="Page d'accueil de SenTransport avec un billet électronique Dakar vers Saint-Louis" width="1282" height="579" loading="lazy"></div>
+        <div class="shot"><video controls muted playsinline preload="metadata" poster="assets/sentransport-poster.jpg" src="assets/sentransport-demo.mp4" aria-label="Démonstration vidéo de SenTransport"></video></div>
+        <p class="cap">Démo : recherche d'un trajet, création de compte et choix de la date de départ.</p>
+      </div>
+      <div>
+        <span class="tag t-green">Application web</span>
+        <h3>SenTransport</h3>
+        <p class="sub">Plateforme de réservation et de gestion de transport au Sénégal</p>
+        <dl class="pr">
+          <div><dt>Problème</dt><dd>La réservation et la gestion des transports sont souvent dispersées, manuelles et difficiles à suivre.</dd></div>
+          <div><dt>Solution</dt><dd>Une application web qui gère la réservation, les trajets, les clients et les opérations de transport.</dd></div>
+        </dl>
+        <ul class="feat">
+          <li>Réservation en ligne</li><li>Recherche par ville et date</li><li>Billet électronique avec QR code</li><li>Paiement Wave & Orange Money</li><li>Comptes utilisateurs</li><li>Suivi des réservations</li><li>Tableau de bord d'administration</li>
+        </ul>
+        <p class="result">Conçue pour simplifier la réservation et la gestion opérationnelle du transport.</p>
+        <a class="repo" href="https://github.com/lhomnoir-dev/sentransport" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg>Voir le code sur GitHub</a>
+      </div>
+      <div class="stackt"><h4>Stack technique</h4><dl><div><dt>Serveur</dt><dd>Node.js, Express 4</dd></div><div><dt>Base de données</dt><dd>SQLite via <code>node:sqlite</code>, sans installation externe</dd></div><div><dt>Authentification</dt><dd>Sessions opaques, jetons hachés SHA-256, bcryptjs</dd></div><div><dt>Validation</dt><dd>Zod</dd></div><div><dt>Frontend</dt><dd>React 19, React Router 7, Vite 8</dd></div><div><dt>Styles</dt><dd>Tailwind CSS 4, composants CSS maison</dd></div><div><dt>Icônes</dt><dd>lucide-react</dd></div><div><dt>QR code</dt><dd>qrcode.react</dd></div></dl></div>
+    </article>
+
+    <article class="proj" id="wozup">
+      <div class="media">
+        <div class="woz-media">
+          <div class="phone"><img src="assets/wozup-discover.jpg" alt="Écran Découvrir de Wozup : recherche, filtres et événements près de vous" width="600" height="1221" loading="lazy"></div>
+          <div class="shot" style="background:#e9e6f7"><video controls muted playsinline preload="metadata" poster="assets/wozup-poster.jpg" src="assets/wozup-demo.mp4" aria-label="Démonstration vidéo du prototype Wozup"></video></div>
+        </div>
+        <p class="cap">Prototype de 20 écrans, en thème clair et sombre : accueil, découverte, création d'événement en 3 étapes.</p>
+      </div>
+      <div>
+        <span class="tag t-purple">Application mobile</span>
+        <h3>Wozup</h3>
+        <p class="sub">Application mobile de découverte d'événements</p>
+        <dl class="pr">
+          <div><dt>Problème</dt><dd>Trouver des événements pertinents près de chez soi et s'y inscrire reste peu pratique.</dd></div>
+          <div><dt>Solution</dt><dd>Une application pour découvrir, consulter et rejoindre des événements, ou créer les siens en quelques minutes.</dd></div>
+        </dl>
+        <ul class="feat">
+          <li>Recherche et filtres</li><li>Événements près de vous</li><li>Fiches événement</li><li>Inscription « Je participe »</li><li>Carte</li><li>Messagerie</li><li>Notifications</li><li>Billets</li><li>Mode sombre</li>
+        </ul>
+        <p class="result">Conçue pour faciliter la découverte et la participation aux événements.</p>
+        <a class="repo" href="https://github.com/lhomnoir-dev/wozup-app" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg>Voir le code sur GitHub</a>
+      </div>
+      <div class="stackt"><h4>Architecture technique</h4><dl><div><dt>Mobile</dt><dd>React Native (TypeScript), monorepo partagé</dd></div><div><dt>Web organisateur</dt><dd>Next.js (React)</dd></div><div><dt>Backend</dt><dd>Node.js + NestJS (TypeScript)</dd></div><div><dt>Base de données</dt><dd>PostgreSQL 16 + PostGIS</dd></div><div><dt>Cache / files</dt><dd>Redis + BullMQ</dd></div><div><dt>Recherche</dt><dd>PostgreSQL FTS, puis OpenSearch / Typesense</dd></div><div><dt>Paiement</dt><dd>Stripe + Stripe Connect, PSP locaux ensuite</dd></div><div><dt>Cartes</dt><dd>Mapbox</dd></div><div><dt>Notifications</dt><dd>FCM + APNs + e-mail transactionnel</dd></div><div><dt>Temps réel</dt><dd>WebSocket + Redis pub/sub</dd></div><div><dt>Observabilité</dt><dd>OpenTelemetry, Sentry, Grafana, Prometheus</dd></div><div><dt>Infra</dt><dd>Docker + Kubernetes managé (ou ECS / Cloud Run), Terraform, CI/CD GitHub Actions</dd></div></dl></div>
+    </article>
+  </div>
+</section>
+
+<section class="band cta-band">
+  <div class="wrap">
+    <h2>Un projet similaire en tête ?</h2>
+    <a class="btn btn-lime" href="index.html#contact">Discutons de votre projet</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="band"><div class="wrap">
+    <span>© 2026 N'guessan Odilon Togou · Développeur Web & Mobile, Dakar</span>
+    <span><a href="https://www.linkedin.com/in/n-guessan-odilon-togou/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/lhomnoir-dev" target="_blank" rel="noopener">GitHub</a> · <a href="https://wa.me/221776609602" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:lhomnoir.dev@gmail.com">lhomnoir.dev@gmail.com</a></span>
+  </div></div>
+</footer>
+</body>
+</html>
