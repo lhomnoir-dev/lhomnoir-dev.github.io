@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Odilon Togou</title>
+<meta name="claude:search" content="Projects page of a Dakar-based web and mobile developer's portfolio, in English. It details SenTransport, a transport booking platform, and Wozup, a mobile events app, with screenshots, demo videos, features, tech stacks and GitHub links.">
+<meta name="description" content="Projects by N'guessan Odilon Togou: SenTransport (transport booking web app) and Wozup (mobile events app).">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="alternate" hreflang="fr" href="https://lhomnoir-dev.github.io/projets.html">
+<link rel="alternate" hreflang="en" href="https://lhomnoir-dev.github.io/en/projects.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><i>OT</i>Odilon Togou</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#services">Services</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="index.html#automation">Automation & AI</a>
+      <a href="index.html#about">About</a>
+      <a class="lang" href="../projets.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+      <a class="nav-cta btn btn-lime" href="index.html#contact" style="min-height:40px;padding:0 16px;font-size:15px">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band page-hero">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p class="lead">Projects designed end to end: from user needs to the interface and the technical architecture.</p>
+    <div class="jump"><a class="btn btn-lime" href="#sentransport">SenTransport · Web</a><a class="btn btn-ghost" href="#wozup">Wozup · Mobile</a></div>
+  </div>
+</section>
+
+<section class="band projects" style="padding-top:clamp(16px,3vw,40px)">
+  <div class="wrap">
+    <article class="proj" id="sentransport">
+      <div class="media">
+        <div class="shot"><img src="../assets/sentransport.jpg" alt="SenTransport home page with a Dakar to Saint-Louis e-ticket" width="1282" height="579" loading="lazy"></div>
+        <div class="shot"><video controls muted playsinline preload="metadata" poster="../assets/sentransport-poster.jpg" src="../assets/sentransport-demo.mp4" aria-label="SenTransport video demo"></video></div>
+        <p class="cap">Demo: searching for a trip, creating an account and choosing a departure date.</p>
+      </div>
+      <div>
+        <span class="tag t-green">Web app</span>
+        <h3>SenTransport</h3>
+        <p class="sub">Transport booking and management platform in Senegal</p>
+        <dl class="pr">
+          <div><dt>Problem</dt><dd>Transport booking and management are often scattered, manual and hard to track.</dd></div>
+          <div><dt>Solution</dt><dd>A web app that handles bookings, routes, customers and transport operations.</dd></div>
+        </dl>
+        <ul class="feat">
+          <li>Online booking</li><li>Search by city and date</li><li>E-ticket with QR code</li><li>Wave & Orange Money payments</li><li>User accounts</li><li>Booking tracking</li><li>Admin dashboard</li>
+        </ul>
+        <p class="result">Built to simplify transport booking and day-to-day operations.</p>
+        <a class="repo" href="https://github.com/lhomnoir-dev/sentransport" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg>View code on GitHub</a>
+      </div>
+      <div class="stackt"><h4>Tech stack</h4><dl><div><dt>Server</dt><dd>Node.js, Express 4</dd></div><div><dt>Database</dt><dd>SQLite via <code>node:sqlite</code>, no external install</dd></div><div><dt>Authentication</dt><dd>Opaque sessions, SHA-256 hashed tokens, bcryptjs</dd></div><div><dt>Validation</dt><dd>Zod</dd></div><div><dt>Frontend</dt><dd>React 19, React Router 7, Vite 8</dd></div><div><dt>Styles</dt><dd>Tailwind CSS 4, custom CSS components</dd></div><div><dt>Icons</dt><dd>lucide-react</dd></div><div><dt>QR code</dt><dd>qrcode.react</dd></div></dl></div>
+    </article>
+
+    <article class="proj" id="wozup">
+      <div class="media">
+        <div class="woz-media">
+          <div class="phone"><img src="../assets/wozup-discover.jpg" alt="Wozup Discover screen: search, filters and events near you" width="600" height="1221" loading="lazy"></div>
+          <div class="shot" style="background:#e9e6f7"><video controls muted playsinline preload="metadata" poster="../assets/wozup-poster.jpg" src="../assets/wozup-demo.mp4" aria-label="Wozup prototype video demo"></video></div>
+        </div>
+        <p class="cap">20-screen prototype in light and dark themes: onboarding, discovery, 3-step event creation.</p>
+      </div>
+      <div>
+        <span class="tag t-purple">Mobile app</span>
+        <h3>Wozup</h3>
+        <p class="sub">Mobile app for discovering events</p>
+        <dl class="pr">
+          <div><dt>Problem</dt><dd>Finding relevant events nearby and signing up for them is still inconvenient.</dd></div>
+          <div><dt>Solution</dt><dd>An app to discover, browse and join events, or create your own in minutes.</dd></div>
+        </dl>
+        <ul class="feat">
+          <li>Search and filters</li><li>Events near you</li><li>Event pages</li><li>“I'm going” RSVP</li><li>Map</li><li>Messaging</li><li>Notifications</li><li>Tickets</li><li>Dark mode</li>
+        </ul>
+        <p class="result">Built to make discovering and joining events easier.</p>
+        <a class="repo" href="https://github.com/lhomnoir-dev/wozup-app" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg>View code on GitHub</a>
+      </div>
+      <div class="stackt"><h4>Technical architecture</h4><dl><div><dt>Mobile</dt><dd>React Native (TypeScript), shared monorepo</dd></div><div><dt>Organizer web app</dt><dd>Next.js (React)</dd></div><div><dt>Backend</dt><dd>Node.js + NestJS (TypeScript)</dd></div><div><dt>Database</dt><dd>PostgreSQL 16 + PostGIS</dd></div><div><dt>Cache / queues</dt><dd>Redis + BullMQ</dd></div><div><dt>Search</dt><dd>PostgreSQL FTS, then OpenSearch / Typesense</dd></div><div><dt>Payments</dt><dd>Stripe + Stripe Connect, local PSPs later</dd></div><div><dt>Maps</dt><dd>Mapbox</dd></div><div><dt>Notifications</dt><dd>FCM + APNs + transactional e-mail</dd></div><div><dt>Real time</dt><dd>WebSocket + Redis pub/sub</dd></div><div><dt>Observability</dt><dd>OpenTelemetry, Sentry, Grafana, Prometheus</dd></div><div><dt>Infra</dt><dd>Docker + managed Kubernetes (or ECS / Cloud Run), Terraform, CI/CD GitHub Actions</dd></div></dl></div>
+    </article>
+  </div>
+</section>
+
+<section class="band cta-band">
+  <div class="wrap">
+    <h2>Have a similar project in mind?</h2>
+    <a class="btn btn-lime" href="index.html#contact">Let's discuss your project</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="band"><div class="wrap">
+    <span>© 2026 N'guessan Odilon Togou · Web & Mobile Developer, Dakar</span>
+    <span><a href="https://www.linkedin.com/in/n-guessan-odilon-togou/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/lhomnoir-dev" target="_blank" rel="noopener">GitHub</a> · <a href="https://wa.me/221776609602" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:lhomnoir.dev@gmail.com">lhomnoir.dev@gmail.com</a></span>
+  </div></div>
+</footer>
+</body>
+</html>
