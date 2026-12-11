@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>N'guessan Odilon Togou</title>
+<meta name="claude:search" content="Portfolio d'un développeur web et mobile basé à Dakar qui propose sites web, applications de gestion, applications mobiles, automatisations n8n et agents IA. La page présente les services, deux projets avec captures et vidéos de démonstration, des cas d'automatisation et un formulaire de contact qui prépare un message WhatsApp ou un e-mail, avec la stack technique et le code GitHub de chaque projet. Style site vitrine personnel, bandeaux bleu cobalt et vert citron.">
+<meta name="description" content="Développeur Web & Mobile à Dakar : sites web, applications métier, applications mobiles, automatisation de processus et agents IA.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a personal studio site that sells services to small businesses
+   IDEA an n8n workflow canvas: the developer's work is joining tools into one running route
+   PICTURE a live workflow across the hero (form to CRM to AI agent to e-mail to WhatsApp) with the active step lit
+   COLOUR white ground, ink #10131a, cobalt #1d36e6 bands, lime #c6f432 accent on what is active
+   TYPE Space Grotesk display + Inter text
+   LAYOUT laptop: title and value line across the top, workflow full width beneath; phone: title, workflow vertical, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d14);--ink:light-dark(#10131a,#eef0f6);--mute:light-dark(#545b6b,#a3a9b8);--line:light-dark(#e3e6ee,#232838);--soft:light-dark(#f3f5fa,#141826);--cob:light-dark(#1d36e6,#2238d4);--cob2:light-dark(#152aba,#1a2ca8);--lime:#c6f432;--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:600 16px Inter,sans-serif}
+.btn-lime{background:var(--lime);color:#10131a}
+.btn-lime:hover{background:#d6ff55}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--cob2);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cob2);color:#fff;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font:700 19px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--lime);color:#10131a;display:grid;place-items:center;font-style:normal;font-size:14px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;color:rgba(255,255,255,.85)}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero{background:var(--cob);color:#fff;padding-top:clamp(40px,6vw,80px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(40px,6.2vw,76px)}
+.hero .role{font:600 18px "Space Grotesk",sans-serif;color:var(--lime);margin-bottom:18px}
+.hero .value{font-size:19px;line-height:1.55;color:rgba(255,255,255,.9);margin-bottom:24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:14px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--cob);padding:14px 16px}
+.facts b{display:block;font:700 26px "Space Grotesk",sans-serif}
+.facts span{font-size:14px;color:rgba(255,255,255,.8)}
+.flow{margin-top:clamp(36px,5vw,64px);background:var(--cob2);border-radius:20px;padding:22px;position:relative;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.2px);background-size:22px 22px}
+.flow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;color:rgba(255,255,255,.8)}
+.flow-head b{color:#fff;font:600 16px "Space Grotesk",sans-serif}
+.run{display:inline-flex;align-items:center;gap:8px}
+.run::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(198,244,50,.25)}
+.nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px;list-style:none;margin:0;padding:0}
+.node{position:relative;background:#fff;color:#10131a;border-radius:14px;padding:14px;border:2px solid transparent;transition:border-color .3s,transform .3s}
+.node+.node::before{content:"";position:absolute;left:-38px;top:50%;width:36px;height:2px;background:rgba(255,255,255,.55)}
+.node+.node::after{content:"";position:absolute;left:-9px;top:calc(50% - 4px);border:5px solid transparent;border-left-color:rgba(255,255,255,.8)}
+.node .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#eef1ff;color:#1d36e6;margin-bottom:10px}
+.node b{display:block;font:600 16px "Space Grotesk",sans-serif}
+.node small{display:block;font-size:13px;color:#545b6b;line-height:1.4;margin-top:2px}
+.node.on{border-color:var(--lime);transform:translateY(-4px)}
+.node.on .ic{background:var(--lime);color:#10131a}
+.node.on+.node::before{background:var(--lime)}
+.flow-foot{margin-top:18px;font-size:15px;color:#fff}
+.flow-foot span{color:var(--lime)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.svc{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.6fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--cob);display:grid;place-items:center}
+.svc h3{font-size:22px}
+.svc .gain{font-weight:500}
+.svc .ex{color:var(--mute);font-size:15px}
+.projects{background:var(--soft)}
+.proj{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(28px,4vw,48px)}
+.proj+.proj{border-top:1px solid var(--line)}
+.media{display:grid;gap:14px}
+.shot{border-radius:16px;overflow:hidden;background:#0d2a1c;border:1px solid var(--line)}
+.shot img,.shot video{display:block;width:100%;height:auto}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.t-green{background:#e3f4ea;color:#0f5a35}
+.t-purple{background:#efe9ff;color:#5b2fd6}
+.proj h3{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.proj .sub{color:var(--mute);margin-bottom:22px}
+.pr{display:grid;gap:14px;margin-bottom:22px}
+.pr div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px}
+.pr dt{font-weight:600}
+.pr dd{margin:0;color:var(--mute)}
+.feat{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 20px;padding:0}
+.feat li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.repo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.repo:hover{background:var(--cob);color:#fff}
+.stackt{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px}
+.stackt h4{font:600 17px "Space Grotesk",sans-serif;margin:0 0 14px}
+.stackt dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stackt dl div{background:var(--bg);padding:12px 14px}
+.stackt dt{font-size:13px;color:var(--mute)}
+.stackt dd{margin:2px 0 0;font-weight:500;font-size:15px}
+code{font:14px ui-monospace,Menlo,monospace}
+.sends{display:flex;flex-wrap:wrap;gap:10px}
+.btn-line{border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--cob)}
+.result{border-left:3px solid var(--cob);padding-left:14px;font-weight:500}
+.woz-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:14px;align-items:start}
+.phone{max-height:420px}
+.phone{border-radius:26px;overflow:hidden;border:6px solid #10131a;background:#fff}
+.phone img{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.auto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px)}
+.auto h2{margin-bottom:18px}
+.formula{font:600 clamp(22px,2.4vw,28px)/1.3 "Space Grotesk",sans-serif;margin-top:22px;padding:22px;border-radius:16px;background:var(--cob);color:#fff}
+.formula span{color:var(--lime)}
+.cases{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cases li{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.cases b{font:600 18px "Space Grotesk",sans-serif}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.chain span{background:var(--soft);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.chain i{font-style:normal;color:var(--cob);font-weight:700}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,36px);border-top:2px solid var(--ink);padding-top:28px}
+.why b{display:block;font:600 20px/1.25 "Space Grotesk",sans-serif;margin-bottom:10px}
+.why p{color:var(--mute);font-size:15px}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.about .txt{display:grid;gap:16px;font-size:17px;margin-top:22px}
+.skills{background:var(--soft);border-radius:18px;padding:24px}
+.skills h3{font-size:19px;margin-bottom:14px}
+.skills ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.skills li{display:flex;gap:10px;align-items:baseline}
+.skills li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cob);flex:none;transform:translateY(-2px)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover{border-color:var(--cob)}
+.contact{background:var(--cob);color:#fff}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+.contact .lead{color:rgba(255,255,255,.88);margin-top:16px}
+.direct{margin-top:28px;display:grid;gap:12px}
+.direct a{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:500}
+.direct a span{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:var(--cob);color:#fff;justify-self:start}
+form .btn:hover{background:var(--cob2)}
+.note{font-size:14px;color:var(--mute)}
+.ready{border-radius:12px;background:var(--soft);padding:14px 16px;display:grid;gap:8px}
+.err{color:light-dark(#b42318,#ff8a80);font-size:14px}
+footer{background:#0b0d14;color:#c9cdd8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer .band{padding-block:28px}
+footer a{color:#fff}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){.nodes{grid-template-columns:repeat(3,minmax(0,1fr))}.node:nth-child(4)::before,.node:nth-child(4)::after{display:none}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.svc li{grid-template-columns:52px minmax(0,1fr) minmax(0,1.3fr)}.svc .ex{grid-column:2/-1}}
+@media(max-width:900px){.hero-top,.sec-head,.proj,.auto,.about,.contact .grid{grid-template-columns:minmax(0,1fr)}nav a:not(.nav-cta){display:none}}
+@media(max-width:640px){.nodes{grid-template-columns:minmax(0,1fr);gap:22px}.node{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center}.node .ic{margin:0}.node+.node::before,.node:nth-child(4)::before{display:block;left:32px;top:-24px;width:2px;height:22px}.node+.node::after,.node:nth-child(4)::after{display:none}.facts{grid-template-columns:minmax(0,1fr)}.facts div{display:block}.svc li{grid-template-columns:44px minmax(0,1fr);gap:14px}.svc .gain,.svc .ex{grid-column:2}.why{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.woz-media{grid-template-columns:minmax(0,1fr)}.phone{max-width:240px}.pr div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:900px){.stackt dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.stackt dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>OT</i>Odilon Togou</a>
+    <nav aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#projets">Projets</a>
+      <a href="#automatisation">Automatisation & IA</a>
+      <a href="#a-propos">À propos</a>
+      <a class="nav-cta btn btn-lime" href="#contact" style="min-height:40px;padding:0 16px;font-size:15px">Discutons</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="role">Développeur Web & Mobile · Dakar</p>
+        <h1>N'guessan Odilon Togou</h1>
+      </div>
+      <div>
+        <p class="value">J'aide les entreprises à créer des solutions web et mobiles et à automatiser leurs tâches répétitives.</p>
+        <div class="cta">
+          <a class="btn btn-lime" href="#projets">Voir mes projets</a>
+          <a class="btn btn-ghost" href="#contact">Me contacter</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts" aria-label="En bref">
+      <div><b>1 an</b><span>d'expérience en développement logiciel</span></div>
+      <div><b>Big Data</b><span>étudiant, données et applicatif réunis</span></div>
+      <div><b>Web · Mobile · IA</b><span>sites, applications, workflows et agents IA</span></div>
+    </div>
+
+    <div class="flow" aria-label="Exemple de workflow automatisé">
+      <div class="flow-head"><b>Exemple : traitement automatique d'une demande client</b><span class="run" id="runLabel">Étape 1 sur 5</span></div>
+      <ol class="nodes" id="nodes">
+        <li class="node on"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><b>Formulaire</b><small>Un prospect remplit votre site</small></div></li>
+        <li class="node"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><div><b>Google Sheets / CRM</b><small>Le lead est enregistré</small></div></li>
+        <li class="node"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><div><b>Agent IA</b><small>La demande est qualifiée</small></div></li>
+        <li class="node"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>E-mail</b><small>Confirmation et relance envoyées</small></div></li>
+        <li class="node"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12Z"/></svg></span><div><b>WhatsApp</b><small>Votre équipe est notifiée</small></div></li>
+      </ol>
+      <p class="flow-foot">Zéro saisie manuelle : <span>la demande est traitée en quelques secondes</span>, même en dehors des heures de bureau.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Des solutions digitales concrètes pour développer votre activité</h2>
+      <p class="lead">J'accompagne entreprises, associations et porteurs de projets dans la création de leurs outils numériques. Mon approche : comprendre votre besoin réel, proposer une solution claire et livrer un outil utile au quotidien, sans jargon inutile.</p>
+    </div>
+    <ul class="svc">
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span><h3>Site web professionnel</h3><p class="gain">Présenter votre activité, gagner en crédibilité et recevoir des demandes clients.</p><p class="ex">Site vitrine, présentation de services, formulaire de contact, page de réservation, intégration de contenus.</p></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><h3>Application web sur mesure</h3><p class="gain">Centraliser une gestion, un suivi, une réservation ou un processus interne.</p><p class="ex">Gestion de réservations, suivi de clients, tableaux de bord, gestion des utilisateurs, administration.</p></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><h3>Application mobile</h3><p class="gain">Offrir une expérience simple à vos utilisateurs, directement sur leur téléphone.</p><p class="ex">Découverte de services ou d'événements, réservation, notifications, espace utilisateur.</p></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><h3>Automatisation & workflows</h3><p class="gain">Réduire les tâches manuelles : formulaires, e-mails, CRM, suivi, notifications.</p><p class="ex">Collecte de leads, e-mails de confirmation et de relance, synchronisation formulaires/tableaux/CRM, génération de documents.</p></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><h3>Agents IA & intégrations</h3><p class="gain">Des assistants et processus automatisés via n8n, les API et les outils IA.</p><p class="ex">Réponse aux questions fréquentes, qualification de prospects, tri des messages, scénarios n8n.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band projects" id="projets">
+  <div class="wrap">
+    <h2>Projets</h2>
+
+    <article class="proj">
+      <div class="media">
+        <div class="shot"><img src="assets/sentransport.jpg" alt="Page d'accueil de SenTransport avec un billet électronique Dakar vers Saint-Louis" width="1282" height="579" loading="lazy"></div>
+        <div class="shot"><video controls muted playsinline preload="metadata" poster="assets/sentransport-poster.jpg" src="assets/sentransport-demo.mp4" aria-label="Démonstration vidéo de SenTransport"></video></div>
+        <p class="cap">Démo : recherche d'un trajet, création de compte et choix de la date de départ.</p>
+      </div>
+      <div>
+        <span class="tag t-green">Application web</span>
+        <h3>SenTransport</h3>
+        <p class="sub">Plateforme de réservation et de gestion de transport au Sénégal</p>
+        <dl class="pr">
+          <div><dt>Problème</dt><dd>La réservation et la gestion des transports sont souvent dispersées, manuelles et difficiles à suivre.</dd></div>
+          <div><dt>Solution</dt><dd>Une application web qui gère la réservation, les trajets, les clients et les opérations de transport.</dd></div>
+        </dl>
+        <ul class="feat">
+          <li>Réservation en ligne</li><li>Recherche par ville et date</li><li>Billet électronique avec QR code</li><li>Paiement Wave & Orange Money</li><li>Comptes utilisateurs</li><li>Suivi des réservations</li><li>Tableau de bord d'administration</li>
+        </ul>
+        <p class="result">Conçue pour simplifier la réservation et la gestion opérationnelle du transport.</p>
+        <a class="repo" href="https://github.com/lhomnoir-dev/sentransport" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg>Voir le code sur GitHub</a>
+      </div>
+      <div class="stackt"><h4>Stack technique</h4><dl><div><dt>Serveur</dt><dd>Node.js, Express 4</dd></div><div><dt>Base de données</dt><dd>SQLite via <code>node:sqlite</code>, sans installation externe</dd></div><div><dt>Authentification</dt><dd>Sessions opaques, jetons hachés SHA-256, bcryptjs</dd></div><div><dt>Validation</dt><dd>Zod</dd></div><div><dt>Frontend</dt><dd>React 19, React Router 7, Vite 8</dd></div><div><dt>Styles</dt><dd>Tailwind CSS 4, composants CSS maison</dd></div><div><dt>Icônes</dt><dd>lucide-react</dd></div><div><dt>QR code</dt><dd>qrcode.react</dd></div></dl></div>
+    </article>
+
+    <article class="proj">
+      <div class="media">
+        <div class="woz-media">
+          <div class="phone"><img src="assets/wozup-discover.jpg" alt="Écran Découvrir de Wozup : recherche, filtres et événements près de vous" width="600" height="1221" loading="lazy"></div>
+          <div class="shot" style="background:#e9e6f7"><video controls muted playsinline preload="metadata" poster="assets/wozup-poster.jpg" src="assets/wozup-demo.mp4" aria-label="Démonstration vidéo du prototype Wozup"></video></div>
+        </div>
+        <p class="cap">Prototype de 20 écrans, en thème clair et sombre : accueil, découverte, création d'événement en 3 étapes.</p>
+      </div>
+      <div>
+        <span class="tag t-purple">Application mobile</span>
+        <h3>Wozup</h3>
+        <p class="sub">Application mobile de découverte d'événements</p>
+        <dl class="pr">
+          <div><dt>Problème</dt><dd>Trouver des événements pertinents près de chez soi et s'y inscrire reste peu pratique.</dd></div>
+          <div><dt>Solution</dt><dd>Une application pour découvrir, consulter et rejoindre des événements, ou créer les siens en quelques minutes.</dd></div>
+        </dl>
+        <ul class="feat">
+          <li>Recherche et filtres</li><li>Événements près de vous</li><li>Fiches événement</li><li>Inscription « Je participe »</li><li>Carte</li><li>Messagerie</li><li>Notifications</li><li>Billets</li><li>Mode sombre</li>
+        </ul>
+        <p class="result">Conçue pour faciliter la découverte et la participation aux événements.</p>
+        <a class="repo" href="https://github.com/lhomnoir-dev/wozup-app" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg>Voir le code sur GitHub</a>
+      </div>
+      <div class="stackt"><h4>Architecture technique</h4><dl><div><dt>Mobile</dt><dd>React Native (TypeScript), monorepo partagé</dd></div><div><dt>Web organisateur</dt><dd>Next.js (React)</dd></div><div><dt>Backend</dt><dd>Node.js + NestJS (TypeScript)</dd></div><div><dt>Base de données</dt><dd>PostgreSQL 16 + PostGIS</dd></div><div><dt>Cache / files</dt><dd>Redis + BullMQ</dd></div><div><dt>Recherche</dt><dd>PostgreSQL FTS, puis OpenSearch / Typesense</dd></div><div><dt>Paiement</dt><dd>Stripe + Stripe Connect, PSP locaux ensuite</dd></div><div><dt>Cartes</dt><dd>Mapbox</dd></div><div><dt>Notifications</dt><dd>FCM + APNs + e-mail transactionnel</dd></div><div><dt>Temps réel</dt><dd>WebSocket + Redis pub/sub</dd></div><div><dt>Observabilité</dt><dd>OpenTelemetry, Sentry, Grafana, Prometheus</dd></div><div><dt>Infra</dt><dd>Docker + Kubernetes managé (ou ECS / Cloud Run), Terraform, CI/CD GitHub Actions</dd></div></dl></div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="automatisation">
+  <div class="wrap auto">
+    <div>
+      <h2>Automatisation & agents IA</h2>
+      <p class="lead">Saisie de données, envoi d'e-mails, relances, mise à jour de fichiers : je mets en place des automatisations qui travaillent pour vous, et des agents capables de traiter des demandes ou d'assister vos équipes.</p>
+      <p class="formula">J'automatise les processus répétitifs grâce à <span>n8n, les API et les agents IA.</span></p>
+    </div>
+    <ul class="cases">
+      <li><b>Collecte de leads</b><p class="ex">Chaque demande de votre formulaire arrive directement dans votre CRM ou Google Sheets.</p><div class="chain"><span>Formulaire</span><i>→</i><span>n8n</span><i>→</i><span>Google Sheets / CRM</span></div></li>
+      <li><b>Suivi et relances par e-mail</b><p class="ex">Confirmation immédiate, puis relance automatique si le client ne répond pas.</p><div class="chain"><span>Nouveau contact</span><i>→</i><span>E-mail de confirmation</span><i>→</i><span>Relance J+3</span></div></li>
+      <li><b>Agent IA de réponse et de qualification</b><p class="ex">Un assistant répond aux questions fréquentes et qualifie les demandes avant de vous les transmettre.</p><div class="chain"><span>Message client</span><i>→</i><span>Agent IA</span><i>→</i><span>Réponse ou transfert</span></div></li>
+      <li><b>Documents générés automatiquement</b><p class="ex">Devis, factures, rapports ou contenus produits à partir de vos données.</p><div class="chain"><span>Données</span><i>→</i><span>Modèle</span><i>→</i><span>PDF envoyé</span></div></li>
+      <li><b>Connexion de vos outils</b><p class="ex">Gmail, WhatsApp, Google Sheets, Notion, Airtable ou votre CRM échangent leurs informations via API.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Pourquoi travailler avec moi</h2>
+    <div class="why">
+      <div><b>Une approche orientée besoin réel</b><p>Je ne propose pas une technologie par principe : je cherche la solution la plus adaptée à votre activité et à votre budget.</p></div>
+      <div><b>Un interlocuteur direct</b><p>Vous échangez avec la personne qui conçoit et développe votre projet, ce qui facilite les ajustements.</p></div>
+      <div><b>Des compétences complémentaires</b><p>Web, mobile, données et automatisation : je couvre plusieurs dimensions d'un même projet.</p></div>
+      <div><b>Une logique de résultat</b><p>L'objectif : un outil qui vous fait gagner du temps ou génère de nouvelles opportunités.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band projects" id="a-propos">
+  <div class="wrap about">
+    <div>
+      <h2>À propos</h2>
+      <div class="txt">
+        <p>Développeur informatique avec une année d'expérience en développement logiciel, je conçois des solutions web et mobiles ainsi que des automatisations adaptées aux besoins des entreprises.</p>
+        <p>Actuellement étudiant en Big Data, je combine développement applicatif, gestion de données et automatisation afin d'aider les organisations à digitaliser leurs activités et gagner en efficacité.</p>
+      </div>
+    </div>
+    <div class="skills">
+      <h3>Domaines d'intervention</h3>
+      <ul>
+        <li>Création de sites web</li>
+        <li>Applications métier</li>
+        <li>Applications mobiles</li>
+        <li>Workflows automatisés (n8n, API)</li>
+        <li>Agents IA</li>
+        <li>Gestion et exploitation de données</li>
+      </ul>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/n-guessan-odilon-togou/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/lhomnoir-dev" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Un projet en tête ou un processus à simplifier ?</h2>
+      <p class="lead">Décrivez-moi votre besoin en quelques lignes. Je vous réponds avec une première piste de solution et les prochaines étapes possibles.</p>
+      <div class="direct">
+        <a href="https://wa.me/221776609602" target="_blank" rel="noopener"><span><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12Z"/></svg></span>WhatsApp : +221 77 660 96 02</a>
+        <a href="mailto:lhomnoir.dev@gmail.com"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>lhomnoir.dev@gmail.com</a>
+        <a href="https://www.linkedin.com/in/n-guessan-odilon-togou/" target="_blank" rel="noopener"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg></span>linkedin.com/in/n-guessan-odilon-togou</a>
+        <a href="https://github.com/lhomnoir-dev" target="_blank" rel="noopener"><span><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg></span>github.com/lhomnoir-dev</a>
+      </div>
+    </div>
+    <form id="cform" novalidate>
+      <div class="row2">
+        <label for="f-name">Nom<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="f-type">Type de besoin
+        <select id="f-type" name="type">
+          <option>Site web professionnel</option>
+          <option>Application web sur mesure</option>
+          <option>Application mobile</option>
+          <option>Automatisation & workflows</option>
+          <option>Agent IA & intégrations</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message" required placeholder="Ex. : je gère mes réservations sur un cahier et je voudrais une application simple."></textarea></label>
+      <p class="err" id="ferr" hidden></p>
+      <button class="btn" type="submit">Discutons de votre projet</button>
+      <div class="ready" id="ready" hidden>
+        <p>Votre message est prêt. Choisissez comment l'envoyer :</p>
+        <div class="sends"><a class="btn btn-lime" id="walink" href="https://wa.me/221776609602" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><a class="btn btn-line" id="maillink" href="mailto:lhomnoir.dev@gmail.com">Envoyer par e-mail</a></div>
+        <p class="note">Si rien ne s'ouvre, écrivez directement à lhomnoir.dev@gmail.com.</p>
+      </div>
+      <p class="note">Aucune donnée n'est stockée par ce site : le formulaire prépare simplement un message WhatsApp ou un e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="band"><div class="wrap">
+    <span>© 2026 N'guessan Odilon Togou · Développeur Web & Mobile, Dakar</span>
+    <span><a href="https://www.linkedin.com/in/n-guessan-odilon-togou/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/lhomnoir-dev" target="_blank" rel="noopener">GitHub</a> · <a href="https://wa.me/221776609602" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:lhomnoir.dev@gmail.com">lhomnoir.dev@gmail.com</a></span>
+  </div></div>
+</footer>
+
+<script>
+{
+  const nodes = [...document.querySelectorAll('#nodes .node')];
+  const label = document.getElementById('runLabel');
+  let step = 0;
+  const show = i => { nodes.forEach((n, k) => n.classList.toggle('on', k === i)); label.textContent = 'Étape ' + (i + 1) + ' sur ' + nodes.length + ' : ' + nodes[i].querySelector('b').textContent; };
+  show(0);
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) setInterval(() => { step = (step + 1) % nodes.length; show(step); }, 1800);
+  nodes.forEach((n, k) => n.addEventListener('mouseenter', () => { step = k; show(k); }));
+
+  const form = document.getElementById('cform');
+  const err = document.getElementById('ferr');
+  const ready = document.getElementById('ready');
+  const link = document.getElementById('walink');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const name = v('f-name'), email = v('f-email'), type = v('f-type'), msg = v('f-msg');
+    const missing = [];
+    if (!name) missing.push('votre nom');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push('un e-mail valide');
+    if (!msg) missing.push('un message');
+    if (missing.length) { err.textContent = 'Merci d’indiquer ' + missing.join(', ') + '.'; err.hidden = false; ready.hidden = true; return; }
+    err.hidden = true;
+    const text = 'Bonjour Odilon,\n\nJe m’appelle ' + name + ' (' + email + ').\nBesoin : ' + type + '\n\n' + msg;
+    link.href = 'https://wa.me/221776609602?text=' + encodeURIComponent(text);
+    document.getElementById('maillink').href = 'mailto:lhomnoir.dev@gmail.com?subject=' + encodeURIComponent('Projet : ' + type) + '&body=' + encodeURIComponent(text);
+    ready.hidden = false;
+    link.focus();
+  });
+}
+</script>
+</body>
+</html>
